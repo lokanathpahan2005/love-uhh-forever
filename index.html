@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Gift Card</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: pink;
+      text-align: center;
+      padding: 50px;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      display: inline-block;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: crimson;
+    }
+    .btn {
+      padding: 12px 25px;
+      font-size: 18px;
+      margin: 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .yes {
+      background: crimson;
+      color: white;
+    }
+    .no {
+      background: grey;
+      color: white;
+      position: relative;
+    }
+    .hidden {
+      display: none;
+    }
+    /* Music Play Button */
+    #musicBtn {
+      margin-top: 20px;
+      background: white;
+      border: 2px solid crimson;
+      color: crimson;
+      font-weight: bold;
+      padding: 12px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #musicBtn:hover {
+      background: crimson;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="card" id="step1">
+    <h1>💖 Will you be my Valentine? 💖</h1>
+    <h5>love from Deepu pahan 😘</h5>
+    <button class="btn yes" onclick="goToStep2()">Yes</button>
+    <button class="btn no" id="noBtn" onclick="noClicked()">No</button>
+  </div>
+
+  <div class="card hidden" id="step2">
+    <h1>💍 Will you marry me? 💍</h1>
+    <h5>love from Deepu pahan 😘</h5>
+    <button class="btn yes" onclick="finalStep()">Yes</button>
+    <button class="btn no" id="noBtn2" onclick="noClicked2()">No</button>
+  </div>
+
+  <div class="card hidden" id="final">
+    <h1>😍 Love You Forever 😍</h1>
+    <h2>💌 Happy Valentine’s Day 💌</h2>
+  </div>
+
+  <!-- Music Play Button -->
+  <button id="musicBtn" onclick="playMusic()">🎵 Play Special Song 🎵</button>
+
+  <!-- Hidden audio -->
+  <audio id="bg-music" src="./ssvid.net--Pal-Lyrical-Video-Jalebi-Arijit-Singh_1080p.mp3" preload="auto"></audio>
+
+  <script>
+    let noCount = 0;
+    let noCount2 = 0;
+    let musicStarted = false;
+
+    function noClicked() {
+      noCount++;
+      let btn = document.getElementById("noBtn");
+      if (noCount < 4) {
+        let x = Math.floor(Math.random() * 200) - 100;
+        let y = Math.floor(Math.random() * 200) - 100;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      } else {
+        btn.innerText = "Yes";
+        btn.classList.remove("no");
+        btn.classList.add("yes");
+        btn.setAttribute("onclick", "goToStep2()");
+      }
+    }
+
+    function goToStep2() {
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+    }
+
+    function noClicked2() {
+      noCount2++;
+      let btn2 = document.getElementById("noBtn2");
+      if (noCount2 < 4) {
+        let x = Math.floor(Math.random() * 200) - 100;
+        let y = Math.floor(Math.random() * 200) - 100;
+        btn2.style.transform = `translate(${x}px, ${y}px)`;
+      } else {
+        btn2.innerText = "Yes";
+        btn2.classList.remove("no");
+        btn2.classList.add("yes");
+        btn2.setAttribute("onclick", "finalStep()");
+      }
+    }
+
+    function finalStep() {
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("final").classList.remove("hidden");
+    }
+
+    // Music Play Function (once started, can't stop)
+    function playMusic() {
+      if (!musicStarted) {
+        let audio = document.getElementById("bg-music");
+        audio.play().catch(err => console.log("Autoplay blocked:", err));
+        musicStarted = true;
+        document.getElementById("musicBtn").innerText = "🎶 Music Playing... 🎶";
+        document.getElementById("musicBtn").disabled = true; // disable button after first click
+        document.getElementById("musicBtn").style.opacity = "0.7";
+        document.getElementById("musicBtn").style.cursor = "not-allowed";
+      }
+    }
+  </script>
+
+</body>
+</html>
